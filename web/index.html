@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cívica - Medellín (Versión Web)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">App | <strong>Cívica</strong></div>
+            <h1 id="page-title">Viaja en el Metro de Medellín</h1>
+            <p id="page-subtitle">Gestiona tu tarjeta o solicita una nueva sin filas.</p>
+        </header>
+
+        <!-- PANTALLA DE LOGIN -->
+        <main id="login-view">
+            <div class="card">
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="doc">Documento / Pasaporte</label>
+                        <input type="text" id="doc" placeholder="Número de Documento" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="pass">Contraseña</label>
+                        <input type="password" id="pass" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Iniciar Sesión</button>
+                </form>
+                <div class="footer-links">
+                    <a href="#" id="link-to-reg">¿No tienes tarjeta? Solicítala aquí</a>
+                </div>
+            </div>
+        </main>
+
+        <!-- PANTALLA DE REGISTRO / SOLICITUD -->
+        <main id="registration-view" style="display: none;">
+            <div class="card">
+                <h2>Completa tus datos</h2>
+                <form id="registration-form">
+                    <div class="input-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" placeholder="Ej: Juan Pérez" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Tipo de Documento</label>
+                        <select class="custom-select">
+                            <option>Cédula de Ciudadanía</option>
+                            <option>Cédula de Extranjería</option>
+                            <option>Pasaporte</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Número de Documento</label>
+                        <input type="number" placeholder="12345678" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" placeholder="email@ejemplo.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Teléfono</label>
+                        <input type="tel" placeholder="300 000 0000" required>
+                    </div>
+
+                    <div class="upload-box">
+                        <label>Foto de Documento</label>
+                        <input type="file" id="file-upload" style="display: none;">
+                        <button type="button" class="btn-outline" onclick="document.getElementById('file-upload').click()">Adjuntar Imagen</button>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Enviar Solicitud</button>
+                </form>
+                <div class="footer-links">
+                    <a href="#" id="back-to-login">Volver al Inicio</a>
+                </div>
+            </div>
+        </main>
+
+        <!-- PANTALLA DE ESTADO -->
+        <main id="status-view" style="display: none;">
+            <div class="card">
+                <h2>Estado de Solicitud</h2>
+                <div class="status-badge">Solicitud en Proceso</div>
+                <p>Tu solicitud ha sido enviada exitosamente. Estamos validando tu identidad.</p>
+                <div class="qr-container">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=CIVICA-WEB-TEMP" alt="QR Temporal">
+                    <p>Código QR Temporal</p>
+                </div>
+                <p class="hint">Usa este código para viajar mientras recibes tu tarjeta física.</p>
+                <button class="btn-primary" onclick="showView('login-view')">Volver al Inicio</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showView(viewId) {
+            const views = ['login-view', 'registration-view', 'status-view'];
+            views.forEach(id => {
+                document.getElementById(id).style.display = (id === viewId) ? 'block' : 'none';
+            });
+
+            // Cambiar textos del header según la vista
+            const title = document.getElementById('page-title');
+            const subtitle = document.getElementById('page-subtitle');
+
+            if (viewId === 'registration-view') {
+                title.innerText = "Solicitar Tarjeta Cívica";
+                subtitle.innerText = "Sigue los pasos para obtener tu tarjeta personalizada.";
+            } else if (viewId === 'status-view') {
+                title.innerText = "Trámite en Curso";
+                subtitle.innerText = "Consulta el progreso de tu nueva tarjeta.";
+            } else {
+                title.innerText = "Viaja en el Metro de Medellín";
+                subtitle.innerText = "Gestiona tu tarjeta o solicita una nueva sin filas.";
+            }
+        }
+
+        // Navegación
+        document.getElementById('link-to-reg').addEventListener('click', (e) => {
+            e.preventDefault();
+            showView('registration-view');
+        });
+
+        document.getElementById('back-to-login').addEventListener('click', (e) => {
+            e.preventDefault();
+            showView('login-view');
+        });
+
+        // Simulación de envíos
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showView('status-view');
+        });
+
+        document.getElementById('registration-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showView('status-view');
+        });
+    </script>
+</body>
+</html>

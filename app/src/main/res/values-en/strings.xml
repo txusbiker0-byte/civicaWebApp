@@ -1,0 +1,46 @@
+<resources>
+    <string name="app_name">civica</string>
+    <string name="app_tagline">App | Cívica</string>
+    <string name="login_welcome">Travel in Medellin\'s Metro</string>
+    <string name="login_subtitle">manage your card or request a new one without waiting in line.</string>
+    <string name="login_document">Document / Passport</string>
+    <string name="login_password">Password</string>
+    <string name="login_button">Login</string>
+    <string name="login_no_card">Don\'t have a card? Apply here</string>
+
+    <string name="registration_title">Apply for Civica Card</string>
+    <string name="registration_header">Complete your details</string>
+    <string name="registration_subtitle">This information will be validated for your card personalization.</string>
+    <string name="registration_full_name">Full Name</string>
+    <string name="registration_id_type">Document Type</string>
+    <string name="registration_id_number">Document Number</string>
+    <string name="registration_document_photo">Document Photo</string>
+    <string name="registration_photo_hint">Upload a readable photo of your ID</string>
+    <string name="registration_photo_success">Image uploaded successfully!</string>
+    <string name="registration_upload">Upload</string>
+    <string name="registration_email">Email Address</string>
+    <string name="registration_phone">Contact Phone</string>
+    <string name="registration_submit">Send Application</string>
+    <string name="registration_terms">By sending, you agree to the processing of personal data.</string>
+    <string name="registration_back">Back</string>
+
+    <string name="status_title">Application Status</string>
+    <string name="status_processing">Application in Process</string>
+    <string name="status_message">Your application has been successfully sent. We are currently validating your identity. You will receive a confirmation email shortly.</string>
+    <string name="status_qr_label">Temporary QR Code</string>
+    <string name="status_qr_hint">Use this code to travel while waiting for your physical card.</string>
+    <string name="status_back_to_start">Back to Start</string>
+
+    <string name="error_name_required">Name is required</string>
+    <string name="error_id_required">Document number is required</string>
+    <string name="error_email_required">Email is required</string>
+    <string name="error_email_invalid">Invalid email format</string>
+    <string name="error_phone_required">Phone number is required</string>
+    <string name="error_phone_short">Number too short</string>
+    <string name="error_photo_required">You must attach a photo of your document</string>
+
+    <string name="id_type_cc">Citizenship Card (CC)</string>
+    <string name="id_type_ce">Foreigners Identity Card (CE)</string>
+    <string name="id_type_passport">Passport</string>
+    <string name="id_type_ti">Identity Card (TI)</string>
+</resources>

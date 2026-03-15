@@ -1,0 +1,46 @@
+<resources>
+    <string name="app_name">civica</string>
+    <string name="app_tagline">App | Cívica</string>
+    <string name="login_welcome">Viaja en el Metro de Medellín</string>
+    <string name="login_subtitle">gestiona tu tarjeta o solicita una nueva sin filas.</string>
+    <string name="login_document">Documento / Pasaporte</string>
+    <string name="login_password">Contraseña</string>
+    <string name="login_button">Iniciar Sesión</string>
+    <string name="login_no_card">¿No tienes tarjeta? Solicítala aquí</string>
+
+    <string name="registration_title">Solicitar Tarjeta Cívica</string>
+    <string name="registration_header">Completa tus datos</string>
+    <string name="registration_subtitle">Esta información será validada para la personalización de tu tarjeta.</string>
+    <string name="registration_full_name">Nombre Completo</string>
+    <string name="registration_id_type">Tipo de Documento</string>
+    <string name="registration_id_number">Número de Documento</string>
+    <string name="registration_document_photo">Foto del Documento</string>
+    <string name="registration_photo_hint">Sube una foto legible de tu ID</string>
+    <string name="registration_photo_success">¡Imagen cargada con éxito!</string>
+    <string name="registration_upload">Subir</string>
+    <string name="registration_email">Correo Electrónico</string>
+    <string name="registration_phone">Teléfono de Contacto</string>
+    <string name="registration_submit">Enviar Solicitud</string>
+    <string name="registration_terms">Al enviar, aceptas el tratamiento de datos personales.</string>
+    <string name="registration_back">Volver</string>
+
+    <string name="status_title">Estado de Solicitud</string>
+    <string name="status_processing">Solicitud en Proceso</string>
+    <string name="status_message">Tu solicitud ha sido enviada exitosamente. Actualmente estamos validando tu identidad. Pronto recibirás un correo electrónico de confirmación.</string>
+    <string name="status_qr_label">Código QR Temporal</string>
+    <string name="status_qr_hint">Usa este código para viajar mientras recibes tu tarjeta física.</string>
+    <string name="status_back_to_start">Volver al Inicio</string>
+
+    <string name="error_name_required">El nombre es obligatorio</string>
+    <string name="error_id_required">El número de documento es obligatorio</string>
+    <string name="error_email_required">El correo es obligatorio</string>
+    <string name="error_email_invalid">Formato de correo inválido</string>
+    <string name="error_phone_required">El teléfono es obligatorio</string>
+    <string name="error_phone_short">Número demasiado corto</string>
+    <string name="error_photo_required">Debes adjuntar una foto de tu documento</string>
+
+    <string name="id_type_cc">Cédula de Ciudadanía</string>
+    <string name="id_type_ce">Cédula de Extranjería</string>
+    <string name="id_type_passport">Pasaporte</string>
+    <string name="id_type_ti">Tarjeta de Identidad</string>
+</resources>

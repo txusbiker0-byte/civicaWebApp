@@ -31,6 +31,50 @@
     <string name="status_qr_hint">Use this code to travel while waiting for your physical card.</string>
     <string name="status_back_to_start">Back to Start</string>
 
+    <!-- Dashboard Strings -->
+    <string name="nav_civica">Civica</string>
+    <string name="nav_benefits">Benefits</string>
+    <string name="nav_notifications">Alerts</string>
+    <string name="nav_profile">Profile</string>
+    <string name="dashboard_balance">Your balance</string>
+    <string name="dashboard_recharge">Recharge</string>
+    <string name="dashboard_simulate_travel">Simulate Trip (-$3,210)</string>
+    <string name="dashboard_movements">Recent Activity</string>
+    <string name="dashboard_no_movements">No travels recorded.</string>
+    <string name="dashboard_travel_record">Travel Record</string>
+    <string name="dashboard_recharge_success">Recharge successful!</string>
+    <string name="dashboard_insufficient_balance">Insufficient balance to travel.</string>
+
+    <!-- Profile Strings -->
+    <string name="profile_title">My Profile</string>
+    <string name="profile_update">Update Data</string>
+    <string name="profile_delete_account">Delete Account</string>
+    <string name="profile_delete_confirm">Are you sure you want to delete your account? This action is irreversible.</string>
+    <string name="profile_card_type">Membership Type</string>
+    <string name="profile_card_status">Card Status</string>
+    <string name="profile_status_active">Active</string>
+    <string name="profile_status_inactive">Inactive</string>
+    <string name="profile_activate_btn">Activate Card</string>
+    <string name="profile_personalization">Personalization</string>
+    <string name="profile_theme_color">Card Color</string>
+
+    <!-- Benefits Strings -->
+    <string name="benefits_title">Student Benefits</string>
+    <string name="benefits_subtitle">Exclusive programs for students</string>
+    <string name="benefits_profile_check">Profile Verification</string>
+    <string name="benefits_condition_stratum">Stratum 1, 2, or 3</string>
+    <string name="benefits_condition_age">Age between 10 and 28</string>
+    <string name="benefits_condition_edu">Validated educational institution</string>
+    <string name="benefits_list_transport">Differential Transport Rate</string>
+    <string name="benefits_list_spaces">Library and Museum Access</string>
+
+    <!-- Notifications Strings -->
+    <string name="notif_title">Notification Center</string>
+    <string name="notif_low_balance">Low Balance!</string>
+    <string name="notif_low_balance_desc">Your balance is less than $5,000. Remember to recharge.</string>
+    <string name="notif_new_benefit">New benefit available</string>
+    <string name="notif_new_benefit_desc">You have access to the new cultural rate.</string>
+
     <string name="error_name_required">Name is required</string>
     <string name="error_id_required">Document number is required</string>
     <string name="error_email_required">Email is required</string>

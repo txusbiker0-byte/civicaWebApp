@@ -31,6 +31,50 @@
     <string name="status_qr_hint">Usa este código para viajar mientras recibes tu tarjeta física.</string>
     <string name="status_back_to_start">Volver al Inicio</string>
 
+    <!-- Dashboard Strings -->
+    <string name="nav_civica">Cívica</string>
+    <string name="nav_benefits">Beneficios</string>
+    <string name="nav_notifications">Alertas</string>
+    <string name="nav_profile">Perfil</string>
+    <string name="dashboard_balance">Tu saldo</string>
+    <string name="dashboard_recharge">Recargar</string>
+    <string name="dashboard_simulate_travel">Simular Viaje (-$3.210)</string>
+    <string name="dashboard_movements">Últimos Movimientos</string>
+    <string name="dashboard_no_movements">No hay viajes registrados.</string>
+    <string name="dashboard_travel_record">Registro de Viaje</string>
+    <string name="dashboard_recharge_success">¡Recarga exitosa!</string>
+    <string name="dashboard_insufficient_balance">Saldo insuficiente para viajar.</string>
+
+    <!-- Profile Strings -->
+    <string name="profile_title">Mi Perfil</string>
+    <string name="profile_update">Actualizar Datos</string>
+    <string name="profile_delete_account">Eliminar Cuenta</string>
+    <string name="profile_delete_confirm">¿Estás seguro de eliminar tu cuenta? Esta acción es irreversible.</string>
+    <string name="profile_card_type">Tipo de Membresía</string>
+    <string name="profile_card_status">Estado de Tarjeta</string>
+    <string name="profile_status_active">Activa</string>
+    <string name="profile_status_inactive">Inactiva</string>
+    <string name="profile_activate_btn">Activar Tarjeta</string>
+    <string name="profile_personalization">Personalización</string>
+    <string name="profile_theme_color">Color de Tarjeta</string>
+
+    <!-- Benefits Strings -->
+    <string name="benefits_title">Beneficios Estudiantiles</string>
+    <string name="benefits_subtitle">Programas exclusivos para estudiantes</string>
+    <string name="benefits_profile_check">Verificación de Perfil</string>
+    <string name="benefits_condition_stratum">Estrato 1, 2 o 3</string>
+    <string name="benefits_condition_age">Edad entre 10 y 28 años</string>
+    <string name="benefits_condition_edu">Institución educativa validada</string>
+    <string name="benefits_list_transport">Tarifa Diferencial Transporte</string>
+    <string name="benefits_list_spaces">Acceso a Bibliotecas y Museos</string>
+
+    <!-- Notifications Strings -->
+    <string name="notif_title">Centro de Notificaciones</string>
+    <string name="notif_low_balance">¡Saldo Bajo!</string>
+    <string name="notif_low_balance_desc">Tu saldo es menor a $5.000. Recuerda recargar.</string>
+    <string name="notif_new_benefit">Nuevo beneficio disponible</string>
+    <string name="notif_new_benefit_desc">Tienes acceso a la nueva tarifa cultural.</string>
+
     <string name="error_name_required">El nombre es obligatorio</string>
     <string name="error_id_required">El número de documento es obligatorio</string>
     <string name="error_email_required">El correo es obligatorio</string>

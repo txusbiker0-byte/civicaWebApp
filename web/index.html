@@ -79,34 +79,115 @@
             </div>
         </main>
 
-        <!-- PANTALLA DE ESTADO -->
+        <!-- PANTALLA DE ESTADO (SOLO PARA USUARIO 12345) -->
         <main id="status-view" style="display: none;">
             <div class="card">
                 <h2>Estado de Solicitud</h2>
                 <div class="status-badge">Solicitud en Proceso</div>
                 <p>Tu solicitud ha sido enviada exitosamente. Estamos validando tu identidad.</p>
                 <div class="qr-container">
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=CIVICA-WEB-TEMP" alt="QR Temporal">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=CIVICA-WEB-12345" alt="QR Temporal">
                     <p>Código QR Temporal</p>
                 </div>
                 <p class="hint">Usa este código para viajar mientras recibes tu tarjeta física.</p>
                 <button class="btn-primary" onclick="showView('login-view')">Volver al Inicio</button>
             </div>
         </main>
+
+        <!-- PANTALLA DE DASHBOARD -->
+        <main id="dashboard-view" style="display: none;">
+            <div class="dashboard-container">
+                <div class="card balance-card">
+                    <p>Tu saldo</p>
+                    <h2 id="web-balance">$12.500</h2>
+                    <div class="btn-row">
+                        <button class="btn-secondary" onclick="rechargeWeb()">Recargar</button>
+                        <button class="btn-outline-white" onclick="simulateTrip()">Viajar (-$3.210)</button>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showTab('tab-movements')">Movimientos</button>
+                    <button class="tab-btn" onclick="showTab('tab-benefits')">Beneficios</button>
+                    <button class="tab-btn" onclick="showTab('tab-alerts')">Alertas</button>
+                    <button class="tab-btn" onclick="showTab('tab-profile')">Perfil</button>
+                </div>
+
+                <div id="tab-movements" class="tab-content">
+                    <ul class="list" id="movements-list">
+                        <li>
+                            <div class="move-info">
+                                <strong>San Antonio</strong>
+                                <small>14/03/2026</small>
+                            </div>
+                            <span class="amount-negative">-$3.210</span>
+                        </li>
+                        <li>
+                            <div class="move-info">
+                                <strong>Poblado</strong>
+                                <small>14/03/2026</small>
+                            </div>
+                            <span class="amount-negative">-$3.210</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="tab-benefits" class="tab-content" style="display: none;">
+                    <div class="sub-module">
+                        <h3>Verificación de Perfil</h3>
+                        <div class="condition-item">✅ Estrato 1, 2 o 3</div>
+                        <div class="condition-item">✅ Edad entre 10 y 28 años</div>
+                        <div class="condition-item negative">❌ Institución educativa validada</div>
+                    </div>
+                </div>
+
+                <div id="tab-alerts" class="tab-content" style="display: none;">
+                    <div class="alert warning">
+                        <div class="alert-icon">⚠️</div>
+                        <div class="alert-text">
+                            <strong>¡Saldo Bajo!</strong>
+                            <p>Tu saldo es menor a $5.000.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-profile" class="tab-content" style="display: none;">
+                    <div class="sub-module" style="text-align: left;">
+                        <h3>Mi Membresía</h3>
+                        <p><strong>Tipo:</strong> Estudiantil</p>
+                        <p><strong>Estado:</strong> <span id="card-status-web">Inactiva</span></p>
+                        <button class="btn-primary" id="activate-card-web" onclick="activateCardWeb()">Activar Tarjeta</button>
+
+                        <h3 style="margin-top: 20px;">Personalización</h3>
+                        <div class="color-picker">
+                            <div class="color-dot green" onclick="changeCardColor('#49A030')"></div>
+                            <div class="color-dot blue" onclick="changeCardColor('#1a73e8')"></div>
+                            <div class="color-dot black" onclick="changeCardColor('#333')"></div>
+                        </div>
+
+                        <button class="btn-outline" style="margin-top: 20px; border-color: red; color: red;">Eliminar Cuenta</button>
+
+                        <button class="btn-primary" style="margin-top: 32px; background-color: #d32f2f;" onclick="showView('login-view')">Cerrar Sesión</button>
+                    </div>
+                </div>
+            </div>
+        </main>
     </div>
 
     <script>
         function showView(viewId) {
-            const views = ['login-view', 'registration-view', 'status-view'];
+            const views = ['login-view', 'registration-view', 'status-view', 'dashboard-view'];
             views.forEach(id => {
                 document.getElementById(id).style.display = (id === viewId) ? 'block' : 'none';
             });
 
-            // Cambiar textos del header según la vista
             const title = document.getElementById('page-title');
             const subtitle = document.getElementById('page-subtitle');
 
-            if (viewId === 'registration-view') {
+            if (viewId === 'dashboard-view') {
+                title.innerText = "Mi Cívica";
+                subtitle.innerText = "Gestiona tu movilidad en tiempo real.";
+            } else if (viewId === 'registration-view') {
                 title.innerText = "Solicitar Tarjeta Cívica";
                 subtitle.innerText = "Sigue los pasos para obtener tu tarjeta personalizada.";
             } else if (viewId === 'status-view') {
@@ -118,7 +199,66 @@
             }
         }
 
-        // Navegación
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        let balance = 12500;
+        function rechargeWeb() {
+            balance += 20000;
+            updateBalance();
+            alert("¡Recarga exitosa!");
+        }
+
+        function simulateTrip() {
+            if (balance >= 3210) {
+                balance -= 3210;
+                updateBalance();
+                const list = document.getElementById('movements-list');
+                const newItem = document.createElement('li');
+                newItem.innerHTML = `
+                    <div class="move-info">
+                        <strong>Parque Berrío</strong>
+                        <small>Hoy</small>
+                    </div>
+                    <span class="amount-negative">-$3.210</span>
+                `;
+                list.insertBefore(newItem, list.firstChild);
+            } else {
+                alert("Saldo insuficiente");
+            }
+        }
+
+        function updateBalance() {
+            document.getElementById('web-balance').innerText = "$" + balance.toLocaleString('es-CO');
+        }
+
+        function activateCardWeb() {
+            document.getElementById('card-status-web').innerText = "Activa";
+            document.getElementById('activate-card-web').style.display = 'none';
+            alert("¡Tarjeta Activada con éxito!");
+        }
+
+        function changeCardColor(color) {
+            document.querySelector('.balance-card').style.backgroundColor = color;
+        }
+
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const doc = document.getElementById('doc').value;
+            const pass = document.getElementById('pass').value;
+
+            if (doc === '12345' && pass === '12345') {
+                showView('status-view');
+            } else {
+                showView('dashboard-view');
+            }
+        });
+
         document.getElementById('link-to-reg').addEventListener('click', (e) => {
             e.preventDefault();
             showView('registration-view');
@@ -127,12 +267,6 @@
         document.getElementById('back-to-login').addEventListener('click', (e) => {
             e.preventDefault();
             showView('login-view');
-        });
-
-        // Simulación de envíos
-        document.getElementById('login-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            showView('status-view');
         });
 
         document.getElementById('registration-form').addEventListener('submit', (e) => {

@@ -14,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.core.os.LocaleListCompat
+import com.example.civica.ui.dashboard.DashboardScreen
 import com.example.civica.ui.login.LoginScreen
 import com.example.civica.ui.login.RegistrationScreen
 import com.example.civica.ui.status.StatusScreen
@@ -23,6 +24,7 @@ sealed class Screen {
     data object Login : Screen()
     data object Registration : Screen()
     data object Status : Screen()
+    data object Dashboard : Screen()
 }
 
 class MainActivity : AppCompatActivity() {
@@ -37,8 +39,12 @@ class MainActivity : AppCompatActivity() {
                     when (currentScreen) {
                         is Screen.Login -> {
                             LoginScreen(
-                                onLoginClick = { _, _ ->
-                                    // Handle Login
+                                onLoginClick = { doc, pass ->
+                                    currentScreen = if (doc == "12345" && pass == "12345") {
+                                        Screen.Status
+                                    } else {
+                                        Screen.Dashboard
+                                    }
                                 },
                                 onRegisterClick = {
                                     currentScreen = Screen.Registration
@@ -68,6 +74,13 @@ class MainActivity : AppCompatActivity() {
                                     currentScreen = Screen.Login
                                 },
                                 modifier = Modifier.padding(innerPadding)
+                            )
+                        }
+                        is Screen.Dashboard -> {
+                            DashboardScreen(
+                                onLogout = {
+                                    currentScreen = Screen.Login
+                                }
                             )
                         }
                     }
